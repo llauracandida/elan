@@ -1,0 +1,267 @@
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+}
+
+#root {
+  max-width: none;
+  text-align: left;
+}
+
+/* ================================
+   PÁGINA DE TRATAMENTOS
+================================ */
+
+.treatments-page {
+  background: #FAF7F1;
+  color: #392A25;
+}
+
+/* HERO */
+
+.treatments-hero {
+  min-height: 470px;
+  padding: 130px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #E9DFD2;
+}
+
+.treatments-hero span,
+.treatments-heading > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #705447;
+}
+
+.treatments-hero h1 {
+  margin: 28px 0 20px;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.treatments-hero p {
+  max-width: 440px;
+  color: #705447;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* CATÁLOGO */
+
+.treatments-catalog {
+  padding: 110px 8%;
+}
+
+.treatments-heading {
+  max-width: 650px;
+  margin-bottom: 55px;
+}
+
+.treatments-heading h2 {
+  margin: 18px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 400;
+}
+
+.treatments-heading p {
+  color: #705447;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FILTROS */
+
+.treatments-filters {
+  margin-bottom: 55px;
+}
+
+.treatments-filters input {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px 4px;
+  margin-bottom: 28px;
+  border: none;
+  border-bottom: 1px solid #A58C79;
+  background: transparent;
+  outline: none;
+  color: #392A25;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.treatments-filters input::placeholder {
+  color: #A58C79;
+}
+
+.treatment-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.treatment-categories button {
+  padding: 11px 18px;
+  border: 1px solid #D8C9BA;
+  border-radius: 0;
+  background: transparent;
+  color: #705447;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.treatment-categories button:hover,
+.treatment-categories button.active {
+  background: #392A25;
+  border-color: #392A25;
+  color: #FAF7F1;
+}
+
+/* CARDS */
+
+.treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 25px;
+}
+
+.treatment-card {
+  min-width: 0;
+}
+
+.treatment-image {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  background: #E9DFD2;
+}
+
+.treatment-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.treatment-card:hover .treatment-image img {
+  transform: scale(1.04);
+}
+
+.treatment-image > span {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.treatment-card-info {
+  padding-top: 22px;
+}
+
+.treatment-card-info > span {
+  color: #A58C79;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.treatment-card-info h3 {
+  margin: 12px 0;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.treatment-card-info p {
+  min-height: 55px;
+  color: #705447;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.treatment-card-info a {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #A58C79;
+  color: #392A25;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.no-treatments {
+  padding: 35px 0;
+  color: #705447;
+  font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+  .treatments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .treatment-image {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .treatments-hero {
+    min-height: 400px;
+    padding: 100px 7%;
+  }
+
+  .treatments-catalog {
+    padding: 75px 7%;
+  }
+
+  .treatments-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .treatment-image {
+    height: 360px;
+  }
+
+  .treatment-categories {
+    gap: 8px;
+  }
+
+  .treatment-categories button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+}
